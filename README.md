@@ -6,7 +6,7 @@
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
 [![Vercel](https://img.shields.io/badge/Deployed_on-Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://vercel.com/)
 
-> 🌐 **Live Application**: **[https://portfolio-shriyam2k3.vercel.app/](https://portfolio-shriyam2k3.vercel.app/)**  
+> 🌐 **Live Application**: **[https://portfolio-shriyam2k3.vercel.app/](https://myportfolio-virid-gamma-29.vercel.app/#home)**  
 > 📁 **GitHub Repository**: **[https://github.com/Shriyam2k3/Portfolio-](https://github.com/Shriyam2k3/Portfolio-)**
 
 A custom-built, production-ready, highly responsive developer portfolio showcasing verified software engineering projects, data structures & algorithms problem-solving metrics, system architecture blueprints, and academic credentials.
