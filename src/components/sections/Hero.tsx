@@ -1,15 +1,10 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React from "react";
 import Image from "next/image";
 import { personalData } from "@/data/personal";
 import { Button } from "@/components/ui/Button";
-import {
-  ArrowRight,
-  Download,
-  Mail,
-  ChevronDown,
-} from "lucide-react";
+import { ArrowRight, Download, Mail, ChevronDown } from "lucide-react";
 import {
   SiReact,
   SiNodedotjs,
@@ -18,39 +13,6 @@ import {
 } from "react-icons/si";
 
 export function Hero() {
-  const [currentRoleIndex, setCurrentRoleIndex] = useState(0);
-  const [displayText, setDisplayText] = useState("");
-  const [isDeleting, setIsDeleting] = useState(false);
-
-  const roles = personalData.roleAnimation;
-
-  // Typewriter effect for professional roles
-  useEffect(() => {
-    const currentRole = roles[currentRoleIndex];
-    const typingSpeed = isDeleting ? 40 : 80;
-    const pauseBeforeDelete = 2000;
-
-    let timeout: NodeJS.Timeout;
-
-    if (!isDeleting && displayText === currentRole) {
-      timeout = setTimeout(() => setIsDeleting(true), pauseBeforeDelete);
-    } else if (isDeleting && displayText === "") {
-      timeout = setTimeout(() => {
-        setIsDeleting(false);
-        setCurrentRoleIndex((prev) => (prev + 1) % roles.length);
-      }, 400);
-    } else {
-      timeout = setTimeout(() => {
-        const nextText = isDeleting
-          ? currentRole.substring(0, displayText.length - 1)
-          : currentRole.substring(0, displayText.length + 1);
-        setDisplayText(nextText);
-      }, typingSpeed);
-    }
-
-    return () => clearTimeout(timeout);
-  }, [displayText, isDeleting, currentRoleIndex, roles]);
-
   const scrollTo = (id: string) => {
     const el = document.getElementById(id);
     if (el) {
@@ -73,13 +35,13 @@ export function Hero() {
 
       <div className="max-w-7xl mx-auto w-full relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-          {/* Left Column: Greeting, Name, Roles, Bio, CTAs */}
+          {/* Left Column: Greeting, Name, Headline, Bio, CTAs */}
           <div className="lg:col-span-7 text-center lg:text-left space-y-6">
             {/* Status pill */}
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-card-surface border border-border-subtle text-xs text-sand">
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
               <span className="font-medium tracking-wide">
-                Available for SDE & Full Stack Opportunities
+                VIT Bhopal CSE &bull; Graduating May 2027 &bull; Open to Junior SDE &amp; Full Stack Roles
               </span>
             </div>
 
@@ -91,14 +53,9 @@ export function Hero() {
               <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-off-white leading-[1.08]">
                 <span className="text-gradient-sand">{personalData.name}</span>
               </h1>
-            </div>
-
-            {/* Animated Role Typer */}
-            <div className="h-9 sm:h-10 flex items-center justify-center lg:justify-start">
-              <span className="text-lg sm:text-2xl font-semibold text-electric">
-                {displayText}
-              </span>
-              <span className="inline-block w-0.5 h-6 ml-1 bg-electric animate-pulse" />
+              <p className="text-xl sm:text-2xl lg:text-3xl font-bold text-electric mt-3">
+                {personalData.headline}
+              </p>
             </div>
 
             {/* Description */}
@@ -114,7 +71,16 @@ export function Hero() {
                 size="lg"
                 icon={<ArrowRight className="w-4 h-4" />}
               >
-                View My Projects
+                View Projects
+              </Button>
+              <Button
+                href={personalData.resumeUrl}
+                variant="secondary"
+                size="lg"
+                download={personalData.resumeFilename}
+                icon={<Download className="w-4 h-4" />}
+              >
+                Download Resume
               </Button>
               <Button
                 onClick={() => scrollTo("contact")}
@@ -123,15 +89,6 @@ export function Hero() {
                 icon={<Mail className="w-4 h-4" />}
               >
                 Contact Me
-              </Button>
-              <Button
-                href={personalData.resumeUrl}
-                variant="secondary"
-                size="lg"
-                download="Shriyam_Rastogi_Resume.pdf"
-                icon={<Download className="w-4 h-4" />}
-              >
-                Download Resume
               </Button>
             </div>
 
@@ -174,10 +131,10 @@ export function Hero() {
                 />
               </div>
 
-              {/* Floating Programming Icon Badges (Subtle, professional) */}
+              {/* Floating Programming Icon Badges */}
               <div
                 className="absolute -top-1 left-8 w-11 h-11 rounded-xl bg-card-surface border border-border-subtle shadow-xl flex items-center justify-center text-electric hover:scale-110 transition-transform duration-200"
-                title="React"
+                title="React.js"
               >
                 <SiReact className="w-5 h-5 text-[#61DAFB]" />
               </div>
@@ -223,4 +180,3 @@ export function Hero() {
     </section>
   );
 }
-

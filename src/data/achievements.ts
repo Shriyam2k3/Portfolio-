@@ -12,18 +12,17 @@ export interface AchievementItem {
 export const achievementsData: AchievementItem[] = [
   {
     id: "leetcode",
-    metric: "270+",
-    title: "Data Structures & Algorithms Problems Solved",
+    metric: "300+",
+    title: "Solved 300+ data structures and algorithms problems on LeetCode",
     description:
-      "Consistent algorithmic problem solver with over 270 verified problems solved on LeetCode covering dynamic programming, graph traversal, trees, arrays, binary search, and data structure design.",
+      "Regularly practice data structures and algorithms on LeetCode, strengthening problem-solving skills across arrays, strings, linked lists, trees, graphs, recursion, and dynamic programming.",
     platform: "LeetCode",
     profileUrl: "https://leetcode.com/u/Shriyam2k3/",
-    badgeText: "Verified LeetCode Profile",
+    badgeText: "LeetCode Profile",
     verifiedPoints: [
-      "Over 270 DSA challenges solved with clean algorithmic time/space complexity",
-      "Hands-on expertise across C++, Java, and Python implementations",
-      "Strong conceptual foundation in algorithmic patterns (Two Pointers, Sliding Window, BFS/DFS, DP)",
+      "Solved 300+ data structures and algorithms problems on LeetCode",
+      "Apply algorithmic thinking in project features such as Haversine driver matching and booking overlap validation",
+      "Languages practiced: C++, Java, Python, and JavaScript",
     ],
   },
 ];
-

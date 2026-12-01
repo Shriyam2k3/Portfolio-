@@ -2,26 +2,50 @@
 
 import React from "react";
 import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
 import { personalData } from "@/data/personal";
 import { ArrowUp, Mail } from "lucide-react";
 import { SiLeetcode } from "react-icons/si";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 
 export function Footer() {
+  const pathname = usePathname();
+  const router = useRouter();
+
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-    history.pushState(null, "", "#home");
+    if (pathname === "/") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      history.pushState(null, "", "#home");
+    } else {
+      router.push("/");
+    }
+  };
+
+  const handleNavClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    sectionId: string
+  ) => {
+    e.preventDefault();
+    if (pathname === "/") {
+      const target = document.getElementById(sectionId);
+      if (target) {
+        target.scrollIntoView({ behavior: "smooth" });
+        history.pushState(null, "", `#${sectionId}`);
+      }
+    } else {
+      router.push(`/#${sectionId}`);
+    }
   };
 
   const navLinks = [
-    { label: "Home", href: "#home" },
-    { label: "About", href: "#about" },
-    { label: "Projects", href: "#projects" },
-    { label: "Skills", href: "#skills" },
-    { label: "Journey", href: "#journey" },
-    { label: "Education", href: "#education" },
-    { label: "Achievements", href: "#achievements" },
-    { label: "Contact", href: "#contact" },
+    { label: "Home", id: "home" },
+    { label: "About", id: "about" },
+    { label: "Projects", id: "projects" },
+    { label: "Skills", id: "skills" },
+    { label: "Journey", id: "journey" },
+    { label: "Education", id: "education" },
+    { label: "Achievements", id: "achievements" },
+    { label: "Contact", id: "contact" },
   ];
 
   return (
@@ -42,12 +66,12 @@ export function Footer() {
                   {personalData.name}
                 </h3>
                 <p className="text-xs text-muted-text">
-                  Software Developer | Full Stack Developer | SDE Aspirant
+                  {personalData.headline} &bull; B.Tech CSE (May 2027)
                 </p>
               </div>
             </div>
             <p className="text-sm text-muted-text max-w-sm leading-relaxed">
-              Passionate about building scalable full-stack applications, real-time distributed systems, and solving complex algorithmic challenges.
+              Final-year Computer Science student at VIT Bhopal University building full-stack web applications and practicing data structures and algorithms.
             </p>
             <div className="flex items-center gap-3 pt-2">
               <a
@@ -79,7 +103,7 @@ export function Footer() {
               </a>
               <a
                 href={`mailto:${personalData.socials.email}`}
-                aria-label="Send Email"
+                aria-label={`Email ${personalData.socials.email}`}
                 className="w-9 h-9 rounded-lg bg-card-surface border border-border-subtle flex items-center justify-center text-muted-text hover:text-sand hover:border-sand/40 hover:glow-electric-subtle transition-all"
               >
                 <Mail className="w-4 h-4" />
@@ -95,8 +119,9 @@ export function Footer() {
             <div className="grid grid-cols-2 gap-2 text-sm">
               {navLinks.map((link) => (
                 <a
-                  key={link.label}
-                  href={link.href}
+                  key={link.id}
+                  href={`/#${link.id}`}
+                  onClick={(e) => handleNavClick(e, link.id)}
                   className="text-muted-text hover:text-off-white transition-colors duration-200"
                 >
                   {link.label}
@@ -115,14 +140,14 @@ export function Footer() {
           <div className="md:col-span-3 flex flex-col items-start md:items-end justify-between space-y-4">
             <button
               onClick={scrollToTop}
-              className="group inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-card-surface border border-border-subtle text-sm text-off-white hover:border-electric hover:glow-electric-subtle transition-all duration-300"
+              className="group inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-card-surface border border-border-subtle text-sm text-off-white hover:border-electric hover:glow-electric-subtle transition-all duration-300 cursor-pointer"
               aria-label="Back to Top"
             >
               <span>Back to Top</span>
               <ArrowUp className="w-4 h-4 text-electric group-hover:-translate-y-1 transition-transform duration-200" />
             </button>
             <div className="text-xs text-muted-text md:text-right space-y-1">
-              <p>Designed & Built with Next.js & Tailwind CSS</p>
+              <p>Built with Next.js &amp; Tailwind CSS</p>
               <p className="text-sand/80 font-mono">Bhopal, MP, India</p>
             </div>
           </div>
@@ -130,10 +155,13 @@ export function Footer() {
 
         {/* Bottom copyright */}
         <div className="mt-12 pt-6 border-t border-border-subtle/60 flex flex-col sm:flex-row items-center justify-between text-xs text-muted-text gap-3">
-          <p>© 2026 Shriyam Rastogi. All rights reserved.</p>
-          <p className="flex items-center gap-1.5">
-            Crafted for high performance & verified engineering excellence
-          </p>
+          <p>© 2026 {personalData.name}. All rights reserved.</p>
+          <a
+            href={`mailto:${personalData.socials.email}`}
+            className="hover:text-sand transition-colors"
+          >
+            {personalData.socials.email}
+          </a>
         </div>
       </div>
     </footer>

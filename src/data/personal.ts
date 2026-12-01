@@ -3,25 +3,26 @@ export interface SocialLinks {
   linkedin: string;
   leetcode: string;
   email: string;
-  phone?: string;
+  phone: string;
 }
 
 export interface PersonalInfo {
   name: string;
   monogram: string;
-  titles: string[];
-  roleAnimation: string[];
-  summary: string;
+  headline: string;
   heroDescription: string;
-  aboutDescription: string;
+  aboutIntro: string;
+  aboutDetails: string;
   education: {
     institution: string;
     degree: string;
     duration: string;
+    graduation: string;
     location: string;
   };
   socials: SocialLinks;
   resumeUrl: string;
+  resumeFilename: string;
   profilePhoto: string;
   stats: {
     label: string;
@@ -38,79 +39,71 @@ export interface PersonalInfo {
 export const personalData: PersonalInfo = {
   name: "Shriyam Rastogi",
   monogram: "SR",
-  titles: [
-    "Software Developer",
-    "Full Stack Developer",
-    "SDE Aspirant"
-  ],
-  roleAnimation: [
-    "Software Developer",
-    "Full Stack Developer",
-    "Software Engineering Enthusiast"
-  ],
-  summary:
-    "I am a Computer Science Engineering undergraduate at VIT Bhopal University with a strong interest in software development, full-stack engineering, data structures and algorithms, and building scalable real-world applications. I enjoy developing complete applications, designing backend APIs, integrating modern technologies, and solving engineering challenges.",
+  headline: "Full Stack Developer",
   heroDescription:
-    "Computer Science undergraduate at VIT Bhopal University, passionate about building scalable full-stack applications, solving real-world engineering problems, and exploring AI-powered solutions.",
-  aboutDescription:
-    "I am a Computer Science Engineering undergraduate at VIT Bhopal University with a passion for building scalable and meaningful software applications. My interests include full-stack development, backend engineering, data structures and algorithms, and AI-powered applications. I enjoy transforming ideas into functional products and continuously improving my engineering skills.",
+    "I'm a final-year Computer Science student at VIT Bhopal University graduating in May 2027, seeking Junior Software Engineer and Full Stack Developer roles. I build full-stack web applications end to end—such as delivery software that assigns drivers based on distance and capacity.",
+  aboutIntro:
+    "I am a final-year B.Tech Computer Science Engineering student at VIT Bhopal University (graduating May 2027), actively seeking Junior Software Engineer and Full Stack Developer opportunities.",
+  aboutDetails:
+    "I enjoy turning practical problems into working full-stack software—from logistics platforms that assign drivers using Haversine distance and vehicle capacity checks, to car rental booking systems with server-side availability validation, and real-time hospital dashboards synchronized with Socket.IO. Alongside building applications with React, Next.js, Node.js, Express.js, and MongoDB, I have solved 300+ data structures and algorithms problems on LeetCode.",
   education: {
     institution: "VIT Bhopal University",
-    degree: "Bachelor of Technology in Computer Science Engineering",
+    degree: "B.Tech in Computer Science Engineering",
     duration: "July 2023 – May 2027",
+    graduation: "May 2027",
     location: "Bhopal, Madhya Pradesh, India",
   },
   socials: {
     github: "https://github.com/Shriyam2k3",
-    linkedin: "https://www.linkedin.com/in/shriyam-rastogi",
+    linkedin: "https://linkedin.com/in/shriyam-rastogi-250857280/",
     leetcode: "https://leetcode.com/u/Shriyam2k3/",
-    email: "shriyamrastogi123@email.com",
+    email: "shriyamrastogi123@gmail.com",
     phone: "895-764-3317",
   },
   resumeUrl: "/resume/Shriyam_Rastogi_Resume.pdf",
+  resumeFilename: "Shriyam_Rastogi_Resume.pdf",
   profilePhoto: "/images/profile.jpeg",
   stats: [
     {
       label: "Featured Projects",
       value: "3",
-      description: "Full-Stack Production Platforms",
+      description: "Full-Stack Web Applications",
     },
     {
       label: "LeetCode Problems Solved",
-      value: "270+",
+      value: "300+",
       description: "Data Structures & Algorithms",
     },
     {
-      label: "Core Specialization",
-      value: "Full Stack",
-      description: "Scalable Systems & APIs",
+      label: "B.Tech CSE Graduation",
+      value: "May 2027",
+      description: "VIT Bhopal University",
     },
   ],
   pillars: [
     {
-      title: "Problem Solver",
+      title: "Backend & API Design",
       description:
-        "Passionate about data structures, algorithmic complexity, and designing elegant solutions to challenging engineering problems.",
+        "Designing RESTful APIs with Node.js and Express.js, handling validation, pricing engines, and role-based access control.",
       icon: "Code2",
     },
     {
-      title: "Full Stack Developer",
+      title: "Full Stack Development",
       description:
-        "Hands-on expertise across modern React/Next.js interfaces, Node.js/Express microservices, and database modeling with MongoDB & SQL.",
+        "Building responsive interfaces in React.js and Next.js backed by MongoDB, SQL databases, and real-time Socket.IO events.",
       icon: "Layers",
     },
     {
-      title: "Quick Learner",
+      title: "Algorithmic Problem Solving",
       description:
-        "Agile adapter of emerging technologies, modern API standards, cloud microservices, and high-performance developer tooling.",
+        "Solved 300+ DSA problems on LeetCode and applied algorithms like Haversine distance matching in real projects.",
       icon: "Sparkles",
     },
     {
-      title: "Product-Oriented Thinker",
+      title: "Practical AI & Tooling",
       description:
-        "Focused on crafting intuitive user experiences, bulletproof security, clean system architecture, and real business utility.",
+        "Integrating Groq and Gemini APIs for address parsing and assistant workflows, alongside Git, Docker, and cloud hosting.",
       icon: "Rocket",
     },
   ],
 };
-

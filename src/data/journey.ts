@@ -9,75 +9,62 @@ export interface JourneyMilestone {
 export const journeyMilestones: JourneyMilestone[] = [
   {
     year: "July 2023",
-    title: "Commenced B.Tech in CSE at VIT Bhopal University",
+    title: "Started B.Tech in Computer Science Engineering at VIT Bhopal University",
     category: "Academic Foundation",
     description:
-      "Embarked on computer science degree with deep dive into fundamental engineering principles, computational logic, and low-level programming.",
+      "Began undergraduate studies in Computer Science Engineering (July 2023 – May 2027), building core foundations in programming and computer science theory.",
     highlights: [
-      "Rigorous foundations in C++ and Java",
-      "Object-Oriented Programming (OOP) paradigms",
-      "Discrete mathematics and computer organization",
+      "Core languages: C++, Java, Python, and SQL",
+      "Foundations in OOP, DBMS, Operating Systems, and Computer Networks",
+      "Data Structures & Algorithms problem-solving practice",
     ],
   },
   {
-    year: "Early 2024",
-    title: "Algorithmic Problem Solving & Data Structures",
-    category: "Algorithms & Logic",
+    year: "2024 – 2026",
+    title: "Data Structures, Algorithms & Full Stack Training",
+    category: "DSA & Web Foundations",
     description:
-      "Intensive focus on Data Structures and Algorithms on LeetCode, mastering complex algorithmic problem-solving patterns.",
+      "Combined consistent LeetCode practice with full-stack web development training to bridge problem solving with end-to-end application development.",
     highlights: [
-      "Solved 270+ DSA challenges on LeetCode",
-      "Deep mastery in Arrays, Pointers, Linked Lists, Trees, and Recursion",
-      "Time and space complexity optimization",
+      "Solved 300+ data structures and algorithms problems on LeetCode",
+      "Completed Full Stack Web Development certification from Apna College",
+      "Completed Advanced Soft Engineering and AI Foundation certification from MP Online Limited",
     ],
   },
   {
-    year: "Late 2024 – Early 2025",
-    title: "Full-Stack Web Development & Modern JavaScript",
-    category: "Full Stack Engineering",
+    year: "July 2026",
+    title: "MediSync — Smart Hospital Management System",
+    category: "Real-Time Full Stack",
     description:
-      "Transitioned into building complete modern web applications using the MERN ecosystem and mastering modern JavaScript/TypeScript architectures.",
+      "Built a full-stack hospital management platform covering appointments, EMR, prescriptions, laboratory, pharmacy, and billing workflows.",
     highlights: [
-      "Completed Full Stack Web Development specialization with Apna College",
-      "Built dynamic Single Page Applications with React and Tailwind CSS",
-      "Engineered backend RESTful APIs with Node.js, Express, and MongoDB",
-    ],
-  },
-  {
-    year: "Mid 2026",
-    title: "Architecting Distributed Systems & Real-Time Queues",
-    category: "Systems & Real-Time Web",
-    description:
-      "Engineered MediSync — an enterprise-grade hospital management system supporting 6-role RBAC, Socket.io real-time queue synchronization, and Google Gemini AI.",
-    highlights: [
-      "Real-time bidirectional WebSocket events with Socket.io",
-      "Six-role granular authorization security layer (RBAC)",
-      "Bilingual healthcare AI triage integration with zero-latency fallback",
+      "Real-time appointment queue synchronization across dashboards using Socket.IO",
+      "JWT authentication and role-based access control (RBAC) for six user roles",
+      "Google Gemini API healthcare assistant and Electron.js desktop support",
     ],
   },
   {
     year: "August 2026",
-    title: "Logistics Optimization, Geolocation & High-Speed AI",
-    category: "Applied AI & Geolocation",
+    title: "Last-Mile Delivery & Logistics Platform",
+    category: "Logistics & Applied AI",
     description:
-      "Engineered ExpressFlow Last-Mile Delivery platform featuring Pan-India GPS road telemetry, Haversine driver dispatch, dynamic freight pricing, and Groq LLaMA 3.3 AI.",
+      "Engineered a multi-role delivery platform supporting customer, delivery-agent, and admin workflows for shipment tracking and fleet management.",
     highlights: [
-      "Pan-India GPS routing with Leaflet & OSRM road polyline engine",
-      "Automated courier dispatch using Haversine great-circle calculations",
-      "Groq AI integration for sub-second Indian address parsing & ETA risk assessment",
+      "Automated driver assignment via Haversine distance algorithm and capacity checks",
+      "Dynamic freight pricing using volumetric weight, zone rate slabs, and COD surcharges",
+      "Leaflet + OSRM route planning and Groq LLaMA 3.3 AI insights",
     ],
   },
   {
-    year: "October 2026 – Present",
-    title: "Next.js App Router Architecture & Production Platforms",
-    category: "Modern Cloud Architecture",
+    year: "October 2026",
+    title: "Rent-a-Ride — Car Rental & Reservation Platform",
+    category: "Next.js & Containerization",
     description:
-      "Engineered Rent-a-Ride car rental platform leveraging Next.js App Router, React 19, Firebase Authentication, Cloudinary CDN, and scalable MongoDB schemas.",
+      "Built a full-stack car rental platform with vehicle discovery, date-based reservations, and multi-role access control.",
     highlights: [
-      "Modern Next.js server components and client-side reservation engine",
-      "Firebase OAuth and role-based multi-dashboard security",
-      "Ready for high-impact Software Development Engineer (SDE) roles",
+      "Server-side booking availability checks and RESTful APIs in Node.js, Express.js, and MongoDB",
+      "Firebase Authentication (email/password & Google Sign-In) with customer, vendor, and admin roles",
+      "Built a Docker image for the Next.js application and ran it locally in a container with port mapping for browser access",
     ],
   },
 ];
-

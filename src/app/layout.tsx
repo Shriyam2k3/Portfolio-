@@ -16,17 +16,16 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://shriyam-portfolio.vercel.app"),
-  title: "Shriyam Rastogi | Software Developer & Full Stack Engineer",
+  title: "Shriyam Rastogi | Full Stack Developer",
   description:
-    "Personal portfolio of Shriyam Rastogi — Computer Science undergraduate at VIT Bhopal University, Full Stack Developer, and SDE Aspirant specializing in React, Next.js, Node.js, Express, MongoDB, and AI integrations.",
+    "Portfolio of Shriyam Rastogi — Final-year Computer Science student at VIT Bhopal University (graduating May 2027), Full Stack Developer seeking Junior Software Engineer and Full Stack roles.",
   keywords: [
     "Shriyam Rastogi",
-    "Software Developer",
     "Full Stack Developer",
-    "SDE",
+    "Junior Software Engineer",
     "VIT Bhopal",
     "Next.js",
-    "React",
+    "React.js",
     "Node.js",
     "MongoDB",
     "LeetCode",
@@ -36,25 +35,25 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://shriyamrastogi.dev",
+    url: "https://shriyam-portfolio.vercel.app",
     siteName: "Shriyam Rastogi Portfolio",
-    title: "Shriyam Rastogi | Software Developer & Full Stack Engineer",
+    title: "Shriyam Rastogi | Full Stack Developer",
     description:
-      "Explore software engineering projects, 270+ LeetCode DSA problem solutions, full-stack architectures, and technical competencies.",
+      "Full-stack software engineering projects, 300+ LeetCode DSA problems solved, and technical skills.",
     images: [
       {
         url: "/images/profile.jpeg",
         width: 1024,
         height: 1024,
-        alt: "Shriyam Rastogi - Software Developer",
+        alt: "Shriyam Rastogi - Full Stack Developer",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Shriyam Rastogi | Software Developer",
+    title: "Shriyam Rastogi | Full Stack Developer",
     description:
-      "Computer Science undergraduate at VIT Bhopal University, Full Stack Developer & SDE Aspirant.",
+      "Final-year Computer Science student at VIT Bhopal University (May 2027) seeking Junior Software Engineer and Full Stack roles.",
     images: ["/images/profile.jpeg"],
   },
   icons: {

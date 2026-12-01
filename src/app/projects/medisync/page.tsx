@@ -7,7 +7,7 @@ import { ProjectDetailView } from "@/components/projects/ProjectDetailView";
 export const metadata: Metadata = {
   title: "MediSync — Smart Hospital Management System | Shriyam Rastogi",
   description:
-    "Smart Hospital Management System featuring 6-role RBAC, Socket.io real-time queue dispatch, and Google Gemini AI.",
+    "Full-stack hospital management system with Socket.IO real-time appointment queue synchronization, six-role RBAC, Gemini API, and Electron.js.",
 };
 
 export default function MediSyncPage() {

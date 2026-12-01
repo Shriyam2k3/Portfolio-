@@ -10,67 +10,80 @@ export type SkillCategory =
 
 export interface SkillItem {
   name: string;
-  category: SkillCategory;
+  category: Exclude<SkillCategory, "All">;
   iconName: string;
-  highlight?: boolean;
+  inProjects?: boolean;
 }
 
 export const skillCategories: { id: SkillCategory; label: string }[] = [
   { id: "All", label: "All Skills" },
+  { id: "Frontend", label: "Frontend Development" },
+  { id: "Backend", label: "Backend Development" },
+  { id: "Database", label: "Database & Caching" },
+  { id: "Auth", label: "Auth & RBAC" },
   { id: "Languages", label: "Languages" },
-  { id: "Frontend", label: "Frontend" },
-  { id: "Backend", label: "Backend" },
-  { id: "Database", label: "Database" },
-  { id: "Auth", label: "Auth & Security" },
-  { id: "Tools", label: "Tools & DevOps" },
+  { id: "Tools", label: "Tools & Platforms" },
+  { id: "Core", label: "Core Concepts" },
+];
+
+export const categoryGroups: {
+  id: Exclude<SkillCategory, "All">;
+  label: string;
+}[] = [
+  { id: "Frontend", label: "Frontend Development" },
+  { id: "Backend", label: "Backend Development" },
+  { id: "Database", label: "Database & Caching" },
+  { id: "Auth", label: "Authentication & Authorization" },
+  { id: "Languages", label: "Languages" },
+  { id: "Tools", label: "Tools & Platforms" },
   { id: "Core", label: "Core Concepts" },
 ];
 
 export const skillsData: SkillItem[] = [
-  // Programming Languages
-  { name: "C++", category: "Languages", iconName: "SiCplusplus", highlight: true },
-  { name: "Java", category: "Languages", iconName: "FaJava", highlight: true },
-  { name: "Python", category: "Languages", iconName: "SiPython", highlight: true },
-  { name: "JavaScript", category: "Languages", iconName: "SiJavascript", highlight: true },
-  { name: "TypeScript", category: "Languages", iconName: "SiTypescript", highlight: true },
-  { name: "SQL", category: "Languages", iconName: "TbSql", highlight: true },
+  // Frontend Development
+  { name: "React.js", category: "Frontend", iconName: "SiReact", inProjects: true },
+  { name: "Next.js", category: "Frontend", iconName: "SiNextdotjs", inProjects: true },
+  { name: "Tailwind CSS", category: "Frontend", iconName: "SiTailwindcss", inProjects: true },
 
-  // Frontend
-  { name: "React.js", category: "Frontend", iconName: "SiReact", highlight: true },
-  { name: "Next.js", category: "Frontend", iconName: "SiNextdotjs", highlight: true },
-  { name: "Tailwind CSS", category: "Frontend", iconName: "SiTailwindcss", highlight: true },
+  // Backend Development
+  { name: "Node.js", category: "Backend", iconName: "SiNodedotjs", inProjects: true },
+  { name: "Express.js", category: "Backend", iconName: "SiExpress", inProjects: true },
+  { name: "REST API Design", category: "Backend", iconName: "TbApi", inProjects: true },
+  { name: "WebSockets (Socket.io)", category: "Backend", iconName: "SiSocketdotio", inProjects: true },
 
-  // Backend
-  { name: "Node.js", category: "Backend", iconName: "SiNodedotjs", highlight: true },
-  { name: "Express.js", category: "Backend", iconName: "SiExpress", highlight: true },
-  { name: "REST APIs", category: "Backend", iconName: "TbApi", highlight: true },
-  { name: "Socket.io", category: "Backend", iconName: "SiSocketdotio", highlight: true },
+  // Database & Caching
+  { name: "MongoDB", category: "Database", iconName: "SiMongodb", inProjects: true },
+  { name: "MySQL", category: "Database", iconName: "SiMysql" },
+  { name: "PostgreSQL", category: "Database", iconName: "SiPostgresql" },
+  { name: "Redis", category: "Database", iconName: "SiRedis" },
 
-  // Database
-  { name: "MongoDB", category: "Database", iconName: "SiMongodb", highlight: true },
-  { name: "MySQL", category: "Database", iconName: "SiMysql", highlight: true },
-  { name: "PostgreSQL", category: "Database", iconName: "SiPostgresql", highlight: true },
-  { name: "Redis", category: "Database", iconName: "SiRedis", highlight: true },
+  // Authentication & Authorization
+  { name: "JWT", category: "Auth", iconName: "SiJsonwebtokens", inProjects: true },
+  { name: "Firebase Authentication", category: "Auth", iconName: "SiFirebase", inProjects: true },
+  { name: "Passport.js", category: "Auth", iconName: "SiPassport" },
+  { name: "RBAC", category: "Auth", iconName: "ShieldCheck", inProjects: true },
 
-  // Authentication
-  { name: "JWT", category: "Auth", iconName: "SiJsonwebtokens", highlight: true },
-  { name: "Firebase Auth", category: "Auth", iconName: "SiFirebase", highlight: true },
-  { name: "Passport.js", category: "Auth", iconName: "SiPassport", highlight: true },
-  { name: "RBAC", category: "Auth", iconName: "ShieldCheck", highlight: true },
+  // Languages
+  { name: "JavaScript", category: "Languages", iconName: "SiJavascript", inProjects: true },
+  { name: "TypeScript", category: "Languages", iconName: "SiTypescript", inProjects: true },
+  { name: "C++", category: "Languages", iconName: "SiCplusplus" },
+  { name: "Java", category: "Languages", iconName: "FaJava" },
+  { name: "Python", category: "Languages", iconName: "SiPython" },
+  { name: "SQL", category: "Languages", iconName: "TbSql" },
 
-  // Tools
-  { name: "Git", category: "Tools", iconName: "SiGit", highlight: true },
-  { name: "GitHub", category: "Tools", iconName: "SiGithub", highlight: true },
-  { name: "Docker", category: "Tools", iconName: "SiDocker", highlight: true },
-  { name: "Postman", category: "Tools", iconName: "SiPostman", highlight: true },
-  { name: "Vercel", category: "Tools", iconName: "SiVercel", highlight: true },
-  { name: "Render", category: "Tools", iconName: "SiRender", highlight: true },
+  // Tools & Platforms
+  { name: "Git", category: "Tools", iconName: "SiGit", inProjects: true },
+  { name: "GitHub", category: "Tools", iconName: "SiGithub", inProjects: true },
+  { name: "Docker", category: "Tools", iconName: "SiDocker", inProjects: true },
+  { name: "CI/CD", category: "Tools", iconName: "GitBranch" },
+  { name: "Postman", category: "Tools", iconName: "SiPostman" },
+  { name: "Vercel", category: "Tools", iconName: "SiVercel", inProjects: true },
+  { name: "Render", category: "Tools", iconName: "SiRender" },
 
   // Core Concepts
-  { name: "Data Structures & Algorithms", category: "Core", iconName: "Binary", highlight: true },
-  { name: "Object-Oriented Programming (OOP)", category: "Core", iconName: "Cpu", highlight: true },
-  { name: "Database Management Systems (DBMS)", category: "Core", iconName: "Database", highlight: true },
-  { name: "Operating Systems", category: "Core", iconName: "Terminal", highlight: true },
-  { name: "Computer Networks", category: "Core", iconName: "Network", highlight: true },
+  { name: "Data Structures & Algorithms", category: "Core", iconName: "Binary", inProjects: true },
+  { name: "OOP", category: "Core", iconName: "Cpu" },
+  { name: "DBMS", category: "Core", iconName: "Database" },
+  { name: "Operating Systems", category: "Core", iconName: "Terminal" },
+  { name: "Computer Networks", category: "Core", iconName: "Network" },
 ];
-

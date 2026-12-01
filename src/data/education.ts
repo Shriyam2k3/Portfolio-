@@ -10,19 +10,17 @@ export interface EducationItem {
 export const educationData: EducationItem[] = [
   {
     institution: "VIT Bhopal University",
-    degree: "Bachelor of Technology in Computer Science Engineering",
+    degree: "B.Tech in Computer Science Engineering",
     duration: "July 2023 – May 2027",
-    location: "Bhopal, Madhya Pradesh, India",
+    location: "Bhopal, MP, India",
     description:
-      "Undergraduate studies with comprehensive focus on core computer science foundations, software engineering methodologies, data structures, algorithms, database systems, and modern full-stack application development.",
+      "Final-year Computer Science Engineering undergraduate (graduating May 2027) building a strong foundation in algorithms, software design, databases, and full-stack web development.",
     courses: [
-      "Data Structures and Algorithms",
-      "Object-Oriented Programming (OOP)",
-      "Database Management Systems (DBMS)",
+      "Data Structures & Algorithms",
+      "OOP",
+      "DBMS",
       "Operating Systems",
       "Computer Networks",
-      "Software Engineering",
     ],
   },
 ];
-

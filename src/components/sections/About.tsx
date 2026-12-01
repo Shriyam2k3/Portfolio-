@@ -7,6 +7,7 @@ import { SectionWrapper } from "@/components/layout/SectionWrapper";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Card } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
+import { Button } from "@/components/ui/Button";
 import {
   Code2,
   Layers,
@@ -14,6 +15,8 @@ import {
   Rocket,
   GraduationCap,
   MapPin,
+  ArrowRight,
+  Download,
 } from "lucide-react";
 
 export function About() {
@@ -24,12 +27,20 @@ export function About() {
     Rocket: <Rocket className="w-5 h-5 text-sand" />,
   };
 
+  const scrollToProjects = () => {
+    const el = document.getElementById("projects");
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth" });
+      history.pushState(null, "", "#projects");
+    }
+  };
+
   return (
     <SectionWrapper id="about" className="bg-dark-surface/50">
       <SectionHeading
         badge="About Me"
         title="Know More About Me"
-        subtitle="Passionate about turning complex computational ideas into clean, scalable, and resilient software."
+        subtitle="Final-year Computer Science undergraduate building practical full-stack web applications and practicing algorithmic problem solving."
       />
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
@@ -55,7 +66,9 @@ export function About() {
                 <h3 className="text-base font-bold text-off-white">
                   {personalData.name}
                 </h3>
-                <p className="text-xs text-sand font-mono">B.Tech CSE &bull; 2023–2027</p>
+                <p className="text-xs text-sand font-mono">
+                  {personalData.headline} &bull; May 2027
+                </p>
               </div>
               <Badge variant="electric" size="sm">
                 VIT Bhopal
@@ -69,10 +82,10 @@ export function About() {
               <GraduationCap className="w-4 h-4 text-sand shrink-0 mt-0.5" />
               <div>
                 <span className="text-[11px] text-muted-text uppercase font-semibold block">
-                  Degree
+                  Graduation
                 </span>
                 <span className="text-xs font-medium text-off-white leading-tight">
-                  B.Tech in CSE
+                  B.Tech CSE, May 2027
                 </span>
               </div>
             </Card>
@@ -93,25 +106,40 @@ export function About() {
 
         {/* Right Column: Narrative, Interests, and 4 Pillar Cards */}
         <div className="lg:col-span-7 space-y-6">
-          <div className="prose prose-invert max-w-none">
-            <p className="text-base sm:text-lg text-muted-text leading-relaxed">
-              I am a Computer Science Engineering undergraduate at{" "}
-              <span className="text-off-white font-medium">VIT Bhopal University</span>{" "}
-              with a passion for building scalable and meaningful software applications.
+          <div className="space-y-4">
+            <p className="text-base sm:text-lg text-off-white/95 leading-relaxed font-medium">
+              {personalData.aboutIntro}
             </p>
-            <p className="text-base sm:text-lg text-muted-text leading-relaxed mt-3">
-              My core interests include{" "}
-              <span className="text-sand font-medium">full-stack development</span>,{" "}
-              <span className="text-sand font-medium">backend engineering</span>,{" "}
-              <span className="text-sand font-medium">data structures and algorithms</span>, and{" "}
-              <span className="text-sand font-medium">AI-powered applications</span>. I enjoy transforming ideas into functional products and continuously improving my engineering skills.
+            <p className="text-base text-muted-text leading-relaxed">
+              {personalData.aboutDetails}
             </p>
+          </div>
+
+          {/* Quick CTAs */}
+          <div className="flex flex-wrap items-center gap-3">
+            <Button
+              onClick={scrollToProjects}
+              variant="primary"
+              size="md"
+              icon={<ArrowRight className="w-4 h-4" />}
+            >
+              View Projects
+            </Button>
+            <Button
+              href={personalData.resumeUrl}
+              variant="secondary"
+              size="md"
+              download={personalData.resumeFilename}
+              icon={<Download className="w-4 h-4" />}
+            >
+              Download Resume
+            </Button>
           </div>
 
           {/* Key Engineering Pillars (4 Interactive Cards) */}
           <div className="pt-2">
             <h4 className="text-xs uppercase font-bold tracking-widest text-sand mb-4">
-              Core Engineering Strengths
+              What I Focus On
             </h4>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {personalData.pillars.map((pillar, idx) => (
@@ -140,16 +168,15 @@ export function About() {
           {/* Quick Domain Focus Chips */}
           <div className="pt-2 flex flex-wrap items-center gap-2">
             <span className="text-xs text-muted-text font-medium mr-1">
-              Primary Interests:
+              Target Roles &amp; Focus:
             </span>
-            <Badge variant="sand" size="sm">Software Engineering</Badge>
-            <Badge variant="electric" size="sm">Full Stack Development</Badge>
-            <Badge variant="sand" size="sm">Distributed Systems & APIs</Badge>
-            <Badge variant="outline" size="sm">Applied AI & Automation</Badge>
+            <Badge variant="electric" size="sm">Junior Software Engineer</Badge>
+            <Badge variant="sand" size="sm">Full Stack Developer</Badge>
+            <Badge variant="outline" size="sm">REST APIs &amp; Real-Time Systems</Badge>
+            <Badge variant="outline" size="sm">Data Structures &amp; Algorithms</Badge>
           </div>
         </div>
       </div>
     </SectionWrapper>
   );
 }
-

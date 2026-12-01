@@ -4,7 +4,9 @@ import React, { useState } from "react";
 import {
   skillsData,
   skillCategories,
+  categoryGroups,
   SkillCategory,
+  SkillItem,
 } from "@/data/skills";
 import { SectionWrapper } from "@/components/layout/SectionWrapper";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -43,6 +45,7 @@ import {
   Terminal,
   Network,
   Code,
+  GitBranch,
 } from "lucide-react";
 
 export function Skills() {
@@ -100,6 +103,8 @@ export function Skills() {
         return <SiGithub {...iconProps} className="w-5 h-5 text-off-white" />;
       case "SiDocker":
         return <SiDocker {...iconProps} className="w-5 h-5 text-[#2496ED]" />;
+      case "GitBranch":
+        return <GitBranch {...iconProps} className="w-5 h-5 text-sand" />;
       case "SiPostman":
         return <SiPostman {...iconProps} className="w-5 h-5 text-[#FF6C37]" />;
       case "SiVercel":
@@ -121,21 +126,53 @@ export function Skills() {
     }
   };
 
-  const filteredSkills =
+  const renderSkillCard = (skill: SkillItem) => (
+    <div
+      key={skill.name}
+      className={`group rounded-xl bg-card-surface border p-3.5 sm:p-4 transition-all duration-300 flex items-center gap-3 ${
+        skill.inProjects
+          ? "border-electric/35 hover:border-electric hover:glow-electric-subtle"
+          : "border-border-subtle hover:border-sand/40"
+      }`}
+    >
+      <div className="w-9 h-9 rounded-lg bg-dark-surface border border-border-subtle flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
+        {renderIcon(skill.iconName)}
+      </div>
+      <div className="min-w-0 flex-1">
+        <div className="flex items-center gap-1.5">
+          <h4 className="text-xs sm:text-sm font-semibold text-off-white group-hover:text-sand transition-colors truncate">
+            {skill.name}
+          </h4>
+        </div>
+        {skill.inProjects ? (
+          <span className="inline-flex items-center gap-1 text-[10px] text-electric font-medium tracking-wide">
+            <span className="w-1.5 h-1.5 rounded-full bg-electric shrink-0" />
+            Used in Projects
+          </span>
+        ) : (
+          <span className="text-[10px] text-muted-text uppercase tracking-wider block">
+            {skill.category}
+          </span>
+        )}
+      </div>
+    </div>
+  );
+
+  const visibleGroups =
     activeCategory === "All"
-      ? skillsData
-      : skillsData.filter((skill) => skill.category === activeCategory);
+      ? categoryGroups
+      : categoryGroups.filter((group) => group.id === activeCategory);
 
   return (
     <SectionWrapper id="skills" className="bg-dark-surface/40">
       <SectionHeading
-        badge="Technical Expertise"
-        title="Technical Skills & Competencies"
-        subtitle="A verified toolkit spanning languages, modern frontend frameworks, backend engines, database design, and core computer science fundamentals."
+        badge="Technical Skills"
+        title="Technical Skills & Stack"
+        subtitle="Skills grouped from my resume, highlighting technologies applied directly in my featured full-stack projects."
       />
 
       {/* Category Filter Tabs */}
-      <div className="flex flex-wrap items-center justify-center gap-2 mb-10 max-w-4xl mx-auto">
+      <div className="flex flex-wrap items-center justify-center gap-2 mb-10 max-w-5xl mx-auto">
         {skillCategories.map((cat) => {
           const isActive = activeCategory === cat.id;
           return (
@@ -154,35 +191,27 @@ export function Skills() {
         })}
       </div>
 
-      {/* Skills Grid */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3.5 sm:gap-4">
-        {filteredSkills.map((skill) => (
-          <div
-            key={skill.name}
-            className="group rounded-xl bg-card-surface border border-border-subtle hover:border-electric/50 hover:glow-electric-subtle p-3.5 sm:p-4 transition-all duration-300 flex items-center gap-3"
-          >
-            <div className="w-9 h-9 rounded-lg bg-dark-surface border border-border-subtle flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
-              {renderIcon(skill.iconName)}
+      {/* Grouped Skills View */}
+      <div className="space-y-8">
+        {visibleGroups.map((group) => {
+          const items = skillsData.filter((s) => s.category === group.id);
+          return (
+            <div key={group.id} className="space-y-3">
+              <div className="flex items-center justify-between border-b border-border-subtle/60 pb-2">
+                <h3 className="text-sm sm:text-base font-bold text-sand uppercase tracking-wider">
+                  {group.label}
+                </h3>
+                <span className="text-xs font-mono text-muted-text">
+                  {items.length} {items.length === 1 ? "skill" : "skills"}
+                </span>
+              </div>
+              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3.5 sm:gap-4">
+                {items.map(renderSkillCard)}
+              </div>
             </div>
-            <div className="overflow-hidden">
-              <h4 className="text-xs sm:text-sm font-semibold text-off-white group-hover:text-sand transition-colors truncate">
-                {skill.name}
-              </h4>
-              <span className="text-[10px] text-muted-text uppercase tracking-wider block">
-                {skill.category}
-              </span>
-            </div>
-          </div>
-        ))}
-      </div>
-
-      {/* Core Engineering Note */}
-      <div className="mt-12 text-center">
-        <p className="text-xs text-muted-text">
-          Focusing on maintainable architectures, clean code principles, and algorithmic optimization.
-        </p>
+          );
+        })}
       </div>
     </SectionWrapper>
   );
 }
-

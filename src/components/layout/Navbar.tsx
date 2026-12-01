@@ -5,11 +5,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { personalData } from "@/data/personal";
 import { Button } from "@/components/ui/Button";
-import {
-  Menu,
-  X,
-  Download,
-} from "lucide-react";
+import { Menu, X, Download } from "lucide-react";
 import { SiLeetcode } from "react-icons/si";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 
@@ -35,7 +31,6 @@ export function Navbar() {
   const pathname = usePathname();
   const router = useRouter();
 
-  // Detect scroll offset for sticky background styling
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20);
@@ -44,7 +39,6 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // IntersectionObserver for active section highlighting on homepage
   useEffect(() => {
     if (pathname !== "/") return;
 
@@ -59,7 +53,6 @@ export function Navbar() {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             setActiveSection(entry.target.id);
-            // Optionally update URL hash without jump
             if (window.location.hash !== `#${entry.target.id}`) {
               history.replaceState(null, "", `#${entry.target.id}`);
             }
@@ -104,12 +97,12 @@ export function Navbar() {
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between gap-3">
           {/* Logo & Brand Name */}
           <Link
             href="/"
             onClick={(e) => handleNavClick(e, "home")}
-            className="flex items-center gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-electric rounded-lg p-1"
+            className="flex items-center gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-electric rounded-lg p-1 shrink-0"
           >
             <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-card-surface to-dark-surface border border-sand/40 flex items-center justify-center font-bold text-sand group-hover:border-electric group-hover:glow-electric-subtle transition-all duration-300">
               <span className="text-base tracking-wider font-mono">
@@ -121,7 +114,7 @@ export function Navbar() {
                 {personalData.name}
               </span>
               <span className="text-[11px] text-muted-text -mt-1 hidden sm:block">
-                Software Developer
+                {personalData.headline}
               </span>
             </div>
           </Link>
@@ -136,7 +129,7 @@ export function Navbar() {
               return (
                 <a
                   key={item.id}
-                  href={`#${item.id}`}
+                  href={`/#${item.id}`}
                   onClick={(e) => handleNavClick(e, item.id)}
                   className={`px-3 py-1.5 text-sm font-medium rounded-md transition-all duration-200 relative ${
                     isActive
@@ -154,7 +147,7 @@ export function Navbar() {
           </nav>
 
           {/* Desktop Right Side: Socials & Resume CTA */}
-          <div className="hidden lg:flex items-center gap-3">
+          <div className="hidden lg:flex items-center gap-3 shrink-0">
             <div className="flex items-center gap-1.5 pr-2 border-r border-border-subtle/80">
               <a
                 href={personalData.socials.github}
@@ -189,28 +182,29 @@ export function Navbar() {
               href={personalData.resumeUrl}
               variant="primary"
               size="sm"
-              download="Shriyam_Rastogi_Resume.pdf"
+              download={personalData.resumeFilename}
               icon={<Download className="w-3.5 h-3.5" />}
             >
-              Resume
+              Download Resume
             </Button>
           </div>
 
-          {/* Mobile Menu Button */}
-          <div className="flex md:hidden items-center gap-2">
+          {/* Mobile & Tablet Menu Controls */}
+          <div className="flex lg:hidden items-center gap-2">
             <Button
               href={personalData.resumeUrl}
-              variant="outline"
+              variant="primary"
               size="sm"
-              download="Shriyam_Rastogi_Resume.pdf"
-              className="px-2.5 py-1 text-xs"
+              download={personalData.resumeFilename}
+              icon={<Download className="w-3.5 h-3.5" />}
+              className="px-3 py-1.5 text-xs"
             >
-              <Download className="w-3 h-3" />
+              Resume
             </Button>
             <button
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-lg text-muted-text hover:text-off-white hover:bg-card-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-electric"
+              className="md:hidden p-2 rounded-lg text-muted-text hover:text-off-white hover:bg-card-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-electric"
               aria-expanded={mobileMenuOpen}
               aria-label="Toggle menu"
             >
@@ -226,14 +220,14 @@ export function Navbar() {
 
       {/* Mobile Drawer Menu */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-charcoal/98 backdrop-blur-xl border-b border-border-subtle/80 px-4 pt-3 pb-6 animate-fadeIn">
+        <div className="md:hidden bg-charcoal/98 backdrop-blur-xl border-b border-border-subtle/80 px-4 pt-3 pb-6">
           <nav className="flex flex-col space-y-1">
             {navItems.map((item) => {
               const isActive = pathname === "/" && activeSection === item.id;
               return (
                 <a
                   key={item.id}
-                  href={`#${item.id}`}
+                  href={`/#${item.id}`}
                   onClick={(e) => handleNavClick(e, item.id)}
                   className={`px-4 py-2.5 rounded-lg text-base font-medium transition-colors ${
                     isActive
@@ -247,7 +241,7 @@ export function Navbar() {
             })}
           </nav>
 
-          <div className="mt-5 pt-4 border-t border-border-subtle flex items-center justify-between">
+          <div className="mt-5 pt-4 border-t border-border-subtle flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2">
               <a
                 href={personalData.socials.github}
@@ -282,7 +276,7 @@ export function Navbar() {
               href={personalData.resumeUrl}
               variant="primary"
               size="sm"
-              download="Shriyam_Rastogi_Resume.pdf"
+              download={personalData.resumeFilename}
               icon={<Download className="w-3.5 h-3.5" />}
             >
               Download Resume

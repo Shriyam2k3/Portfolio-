@@ -13,7 +13,7 @@ import {
   AlertCircle,
   Loader2,
   MapPin,
-  Clock,
+  Briefcase,
 } from "lucide-react";
 import { SiLeetcode } from "react-icons/si";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
@@ -42,7 +42,6 @@ export function Contact() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    // Client-side quick check
     if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) {
       setStatus("error");
       setFeedbackMessage("Please fill in all required fields.");
@@ -89,7 +88,7 @@ export function Contact() {
       <SectionHeading
         badge="Get in Touch"
         title="Let's Build Something Great Together"
-        subtitle="Open to software development opportunities, internships, and meaningful engineering collaborations."
+        subtitle="Seeking Junior Software Engineer and Full Stack Developer opportunities (graduating May 2027)."
       />
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 max-w-6xl mx-auto items-start">
@@ -101,7 +100,7 @@ export function Contact() {
                 Contact Information
               </h3>
               <p className="text-sm text-muted-text">
-                Feel free to reach out directly via email or connect across professional platforms.
+                Reach out directly via email or connect on GitHub, LinkedIn, and LeetCode.
               </p>
             </div>
 
@@ -110,7 +109,7 @@ export function Contact() {
                 href={`mailto:${personalData.socials.email}`}
                 className="flex items-center gap-3.5 p-3 rounded-xl bg-dark-surface border border-border-subtle hover:border-sand/40 hover:glow-electric-subtle transition-all group"
               >
-                <div className="w-10 h-10 rounded-lg bg-card-surface border border-border-subtle flex items-center justify-center text-sand group-hover:text-electric transition-colors">
+                <div className="w-10 h-10 rounded-lg bg-card-surface border border-border-subtle flex items-center justify-center text-sand group-hover:text-electric transition-colors shrink-0">
                   <Mail className="w-5 h-5" />
                 </div>
                 <div className="overflow-hidden">
@@ -124,7 +123,7 @@ export function Contact() {
               </a>
 
               <div className="flex items-center gap-3.5 p-3 rounded-xl bg-dark-surface border border-border-subtle">
-                <div className="w-10 h-10 rounded-lg bg-card-surface border border-border-subtle flex items-center justify-center text-electric">
+                <div className="w-10 h-10 rounded-lg bg-card-surface border border-border-subtle flex items-center justify-center text-electric shrink-0">
                   <MapPin className="w-5 h-5" />
                 </div>
                 <div>
@@ -138,15 +137,15 @@ export function Contact() {
               </div>
 
               <div className="flex items-center gap-3.5 p-3 rounded-xl bg-dark-surface border border-border-subtle">
-                <div className="w-10 h-10 rounded-lg bg-card-surface border border-border-subtle flex items-center justify-center text-emerald-400">
-                  <Clock className="w-5 h-5" />
+                <div className="w-10 h-10 rounded-lg bg-card-surface border border-border-subtle flex items-center justify-center text-emerald-400 shrink-0">
+                  <Briefcase className="w-5 h-5" />
                 </div>
                 <div>
                   <span className="text-[11px] text-muted-text uppercase font-semibold block">
-                    Response Window
+                    Target Roles
                   </span>
                   <span className="text-sm font-medium text-off-white">
-                    Typically within 24 hours
+                    Junior Software Engineer &bull; Full Stack Developer
                   </span>
                 </div>
               </div>
@@ -157,12 +156,12 @@ export function Contact() {
               <span className="text-xs font-semibold text-sand uppercase tracking-wider block mb-3">
                 Connect Online
               </span>
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <a
                   href={personalData.socials.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex-1 py-2 px-3 rounded-lg bg-dark-surface border border-border-subtle hover:border-sand/40 flex items-center justify-center gap-2 text-xs font-medium text-off-white transition-colors"
+                  className="flex-1 min-w-[90px] py-2 px-3 rounded-lg bg-dark-surface border border-border-subtle hover:border-sand/40 flex items-center justify-center gap-2 text-xs font-medium text-off-white transition-colors"
                 >
                   <FaGithub className="w-4 h-4" />
                   <span>GitHub</span>
@@ -171,7 +170,7 @@ export function Contact() {
                   href={personalData.socials.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex-1 py-2 px-3 rounded-lg bg-dark-surface border border-border-subtle hover:border-[#0A66C2]/60 flex items-center justify-center gap-2 text-xs font-medium text-off-white transition-colors"
+                  className="flex-1 min-w-[90px] py-2 px-3 rounded-lg bg-dark-surface border border-border-subtle hover:border-[#0A66C2]/60 flex items-center justify-center gap-2 text-xs font-medium text-off-white transition-colors"
                 >
                   <FaLinkedin className="w-4 h-4 text-[#0A66C2]" />
                   <span>LinkedIn</span>
@@ -180,7 +179,7 @@ export function Contact() {
                   href={personalData.socials.leetcode}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex-1 py-2 px-3 rounded-lg bg-dark-surface border border-border-subtle hover:border-[#FFA116]/60 flex items-center justify-center gap-2 text-xs font-medium text-off-white transition-colors"
+                  className="flex-1 min-w-[90px] py-2 px-3 rounded-lg bg-dark-surface border border-border-subtle hover:border-[#FFA116]/60 flex items-center justify-center gap-2 text-xs font-medium text-off-white transition-colors"
                 >
                   <SiLeetcode className="w-4 h-4 text-[#FFA116]" />
                   <span>LeetCode</span>
@@ -194,7 +193,7 @@ export function Contact() {
         <div className="lg:col-span-7">
           <Card variant="card" className="p-6 sm:p-8 border-border-subtle">
             <form onSubmit={handleSubmit} className="space-y-5">
-              {/* Anti-spam honeypot (hidden from human visitors) */}
+              {/* Anti-spam honeypot */}
               <div className="hidden" aria-hidden="true">
                 <label htmlFor="hp_field">Do not fill this</label>
                 <input
@@ -261,7 +260,7 @@ export function Contact() {
                   name="message"
                   required
                   rows={5}
-                  placeholder="Tell me about your project, role, or collaboration idea..."
+                  placeholder="Tell me about your role, team, or project..."
                   value={formData.message}
                   onChange={handleChange}
                   className="w-full px-4 py-3 rounded-xl bg-dark-surface border border-border-subtle text-off-white placeholder:text-muted-text/50 focus:outline-none focus:border-electric focus:ring-1 focus:ring-electric transition-colors text-sm resize-none"

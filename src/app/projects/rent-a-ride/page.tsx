@@ -7,7 +7,7 @@ import { ProjectDetailView } from "@/components/projects/ProjectDetailView";
 export const metadata: Metadata = {
   title: "Rent-a-Ride | Shriyam Rastogi",
   description:
-    "Full-Stack Car Rental Platform built with Next.js, React 19, MongoDB, and Firebase Authentication.",
+    "Full-stack car rental platform built with Next.js, Node.js, Express.js, MongoDB, Firebase Authentication, and Docker.",
 };
 
 export default function RentARidePage() {

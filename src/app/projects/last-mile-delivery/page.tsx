@@ -7,7 +7,7 @@ import { ProjectDetailView } from "@/components/projects/ProjectDetailView";
 export const metadata: Metadata = {
   title: "Last-Mile Delivery & Logistics Platform | Shriyam Rastogi",
   description:
-    "Multi-Role Logistics & GPS Fleet Platform featuring Haversine driver dispatch, Pan-India route telemetry, and Groq LLaMA 3.3 AI.",
+    "Multi-role logistics platform featuring Haversine distance and capacity-based driver assignment, dynamic freight pricing, Leaflet + OSRM route planning, and Groq AI.",
 };
 
 export default function LastMileDeliveryPage() {

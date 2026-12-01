@@ -203,10 +203,10 @@ export function ProjectDetailView({ project }: ProjectDetailViewProps) {
               <div className="p-4 rounded-xl bg-card-surface border border-border-subtle space-y-2">
                 <div className="flex items-center gap-2 text-xs font-semibold uppercase text-emerald-400">
                   <Database className="w-4 h-4" />
-                  <span>Data & External APIs</span>
+                  <span>Data &amp; External APIs</span>
                 </div>
                 <p className="text-xs text-muted-text">
-                  Persistent MongoDB collections with Mongoose validation, integrated third-party AI models and CDNs.
+                  MongoDB persistence paired with authentication, routing, real-time messaging, or AI APIs where used.
                 </p>
               </div>
             </div>

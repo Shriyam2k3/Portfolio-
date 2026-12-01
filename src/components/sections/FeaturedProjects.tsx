@@ -19,8 +19,8 @@ import { SiGithub } from "react-icons/si";
 
 export function FeaturedProjects() {
   const projectIcons: Record<string, React.ReactNode> = {
-    "rent-a-ride": <Car className="w-6 h-6 text-electric" />,
     "last-mile-delivery": <Truck className="w-6 h-6 text-[#F59E0B]" />,
+    "rent-a-ride": <Car className="w-6 h-6 text-electric" />,
     medisync: <HeartPulse className="w-6 h-6 text-[#10B981]" />,
   };
 
@@ -28,8 +28,8 @@ export function FeaturedProjects() {
     <SectionWrapper id="projects" className="bg-charcoal">
       <SectionHeading
         badge="Portfolio"
-        title="Featured Engineering Projects"
-        subtitle="Full-stack applications engineered for production with real-world business logic, secure authentication, and modern architectures."
+        title="Featured Projects"
+        subtitle="Full-stack web applications built with React, Next.js, Node.js, Express.js, and MongoDB."
       />
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
@@ -63,56 +63,52 @@ export function FeaturedProjects() {
               </div>
 
               {/* Short Description */}
-              <p className="text-sm text-muted-text leading-relaxed mb-6 flex-1">
+              <p className="text-sm text-muted-text leading-relaxed mb-5 flex-1">
                 {project.shortDescription}
               </p>
 
               {/* Key Features Quick Peek */}
-              <div className="space-y-1.5 mb-6 text-xs text-muted-text/90">
+              <div className="space-y-1.5 mb-5 text-xs text-muted-text/90">
                 {project.keyFeatures.slice(0, 3).map((feat, idx) => (
-                  <div key={idx} className="flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-electric shrink-0" />
-                    <span className="truncate">{feat.title}</span>
+                  <div key={idx} className="flex items-start gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-electric shrink-0 mt-1.5" />
+                    <span className="line-clamp-2">{feat.title}</span>
                   </div>
                 ))}
               </div>
 
               {/* Technology Badges */}
               <div className="flex flex-wrap gap-1.5 mb-6">
-                {project.technologies.slice(0, 6).map((tech) => (
+                {project.technologies.map((tech) => (
                   <Badge key={tech} variant="muted" size="sm">
                     {tech}
                   </Badge>
                 ))}
-                {project.technologies.length > 6 && (
-                  <Badge variant="outline" size="sm">
-                    +{project.technologies.length - 6} more
-                  </Badge>
-                )}
               </div>
 
               {/* Action Buttons */}
-              <div className="pt-4 border-t border-border-subtle/80 flex items-center justify-between gap-2">
-                <div className="flex items-center gap-1.5">
+              <div className="pt-4 border-t border-border-subtle/80 flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
                   <a
                     href={project.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`${project.title} GitHub Repository`}
-                    className="p-2 rounded-lg bg-dark-surface border border-border-subtle text-muted-text hover:text-off-white hover:border-sand/40 transition-colors"
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-dark-surface border border-border-subtle text-xs font-medium text-muted-text hover:text-off-white hover:border-sand/40 transition-colors"
                   >
-                    <SiGithub className="w-4 h-4" />
+                    <SiGithub className="w-3.5 h-3.5" />
+                    <span>GitHub</span>
                   </a>
                   {project.liveUrl && (
                     <a
                       href={project.liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      aria-label={`${project.title} Live Application`}
-                      className="p-2 rounded-lg bg-dark-surface border border-border-subtle text-muted-text hover:text-electric hover:border-electric/50 transition-colors"
-                      title="View Verified Live Application"
+                      aria-label={`${project.title} Live Demo`}
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-dark-surface border border-border-subtle text-xs font-medium text-muted-text hover:text-electric hover:border-electric/50 transition-colors"
                     >
-                      <ExternalLink className="w-4 h-4" />
+                      <ExternalLink className="w-3.5 h-3.5" />
+                      <span>Live Demo</span>
                     </a>
                   )}
                 </div>
@@ -138,7 +134,7 @@ export function FeaturedProjects() {
           href="/projects"
           className="inline-flex items-center gap-2 text-sm font-semibold text-sand hover:text-off-white transition-colors"
         >
-          <span>Explore All Project Deep Dives & Architectural Blueprints</span>
+          <span>Explore All Project Deep Dives &amp; Architectures</span>
           <ArrowRight className="w-4 h-4 text-electric" />
         </Link>
       </div>

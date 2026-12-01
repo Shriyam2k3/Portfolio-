@@ -20,13 +20,13 @@ import { FaGithub } from "react-icons/fa";
 export const metadata: Metadata = {
   title: "Projects | Shriyam Rastogi",
   description:
-    "Explore full-stack software engineering projects engineered by Shriyam Rastogi, including Rent-a-Ride, ExpressFlow Last-Mile Delivery, and MediSync Smart Hospital Management.",
+    "Full-stack software engineering projects by Shriyam Rastogi, including Last-Mile Delivery & Logistics Platform, Rent-a-Ride, and MediSync Smart Hospital Management System.",
 };
 
 export default function ProjectsPage() {
   const projectIcons: Record<string, React.ReactNode> = {
-    "rent-a-ride": <Car className="w-6 h-6 text-electric" />,
     "last-mile-delivery": <Truck className="w-6 h-6 text-[#F59E0B]" />,
+    "rent-a-ride": <Car className="w-6 h-6 text-electric" />,
     medisync: <HeartPulse className="w-6 h-6 text-[#10B981]" />,
   };
 
